@@ -1,3 +1,4 @@
+import { vimeoEmbedUrl } from '@/components/vimeo-player'
 import '@/styles/main.css'
 import { AnimatePresence, LazyMotion, m, domAnimation } from 'framer-motion'
 import { useRouter } from 'next/router'
@@ -133,15 +134,13 @@ export default function App({ Component, pageProps }) {
 
                       <div className="grid grid-cols-9 p-3 md:p-3 border-b border-white md:border-0">
                         <div className="col-span-9 md:col-span-7 md:col-start-2">
-                          <video 
-                            controls
-                            preload="metadata"
-                            className="w-full h-[66vw] md:h-[40vw] relative z-10 block object-cover object-center"
-                            autoPlay={true}
-                          >
-                            <source src="https://player.vimeo.com/progressive_redirect/playback/913281113/rendition/1080p/file.mp4?loc=external&log_user=0&signature=c7c1a8a64031beda28fcc4483dc3d7a7be8917cc6d1eb97f21ff700071cdf093" type="video/mp4"/>
-                            Sorry. Your browser does not support the video tag.
-                          </video>
+                          <iframe
+                            src={vimeoEmbedUrl(913281113)}
+                            title="Showreel"
+                            allow="autoplay; fullscreen; picture-in-picture"
+                            allowFullScreen
+                            className="w-full h-[66vw] md:h-[40vw] relative z-10 block bg-black"
+                          />
                         </div>
                       </div>
                     </m.div>
