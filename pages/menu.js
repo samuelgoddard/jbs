@@ -1,3 +1,4 @@
+import { getVimeoId, vimeoEmbedUrl } from '@/components/vimeo-player'
 import Layout from '@/components/layout'
 import { revealDelay, revealDelayTop, revealDelayBottom, scaleDelay, fade } from '@/helpers/transitions'
 import { LazyMotion, domAnimation, m, AnimatePresence } from 'framer-motion'
@@ -186,15 +187,13 @@ export default function Menu(initialData) {
 
                   <div className="grid grid-cols-9 p-3 md:p-3 border-b border-white md:border-0">
                     <div className="col-span-9 md:col-span-7 md:col-start-2">
-                      <video 
-                        controls
-                        preload="metadata"
-                        className="w-full h-[66vw] md:h-[40vw] relative z-10 block object-cover object-center"
-                        autoPlay={true}
-                      >
-                        <source src={menu.reelUrl} type="video/mp4"/>
-                        Sorry. Your browser does not support the video tag.
-                      </video>
+                      <iframe
+                        src={vimeoEmbedUrl(getVimeoId(menu.reelUrl))}
+                        title="Showreel"
+                        allow="autoplay; fullscreen; picture-in-picture"
+                        allowFullScreen
+                        className="w-full h-[66vw] md:h-[40vw] relative z-10 block bg-black"
+                      />
                     </div>
                   </div>
                 </m.div>
